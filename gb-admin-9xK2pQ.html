@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GB Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{background:#0a0a0a;color:#fff}
+    .card{background:#141414;border:1px solid rgba(255,255,255,.1)}
+  </style>
+</head>
+<body class="min-h-screen p-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" class="h-10 w-10 object-contain" alt="logo"/>
+        <div>
+          <div class="text-2xl font-bold">Gangsta Black Admin</div>
+          <div class="text-white/50 text-sm">Admin panel (Firebase) — products, orders, settings.</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="logoutBtn" class="hidden text-sm border border-white/15 px-3 py-2 rounded hover:bg-white/5 transition-colors">Logout</button>
+        <a href="./index.html" class="text-sm underline text-white/70 hover:text-white">← Back to site</a>
+      </div>
+    </div>
+
+    <div id="statusBar" class="mb-6 text-sm text-white/60"></div>
+
+    <!-- AUTH (disabled) -->
+    <div id="authBox" class="card rounded-lg p-6 mb-8 hidden">
+      <div class="text-xl font-semibold mb-3">Admin</div>
+      <p class="text-white/50 text-sm">Login is disabled. This admin page is public.</p>
+    </div>
+
+    <!-- PANEL -->
+    <div id="panel" class="hidden space-y-8">
+
+      <!-- TABS -->
+      <div class="flex flex-wrap gap-2">
+        <button class="tabBtn px-4 py-2 rounded border border-white/15 hover:bg-white/5" data-tab="products">Products</button>
+        <button class="tabBtn px-4 py-2 rounded border border-white/15 hover:bg-white/5" data-tab="orders">Orders</button>
+        <button class="tabBtn px-4 py-2 rounded border border-white/15 hover:bg-white/5" data-tab="settings">Settings</button>
+      </div>
+
+      <!-- PRODUCTS -->
+      <section id="tab-products" class="card rounded-lg p-6">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="text-2xl font-semibold">Products</div>
+          <button id="addProductBtn" class="bg-[#6b7b3c] px-4 py-2 rounded font-semibold">+ Add</button>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="w-full text-sm">
+            <thead class="text-white/60">
+              <tr>
+                <th class="text-left py-2">Image</th>
+                <th class="text-left py-2">EN Name</th>
+                <th class="text-left py-2">AR Name</th>
+                <th class="text-left py-2">Price</th>
+                <th class="text-left py-2">Category</th>
+                <th class="text-left py-2">Discount</th>
+                <th class="text-left py-2">Status</th>
+                <th class="text-left py-2">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="tab-orders" class="card rounded-lg p-6">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="text-2xl font-semibold">Orders</div>
+          <button id="clearOrdersBtn" class="bg-red-600 px-4 py-2 rounded font-semibold">Clear Orders</button>
+        </div>
+        <div id="ordersBox" class="space-y-4"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="card rounded-lg p-6">
+        <div class="text-2xl font-semibold mb-4">Store Settings</div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-white/60 text-xs">Phone #1</label>
+            <input id="setPhone1" class="w-full mt-1 bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="079xxxxxxxx" />
+          </div>
+          <div>
+            <label class="text-white/60 text-xs">Phone #2</label>
+            <input id="setPhone2" class="w-full mt-1 bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="079xxxxxxxx" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-white/60 text-xs">Email</label>
+            <input id="setEmail" type="email" class="w-full mt-1 bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="info@example.com" />
+          </div>
+          <div>
+            <label class="text-white/60 text-xs">Shipping (JOD)</label>
+            <input id="setShipping" type="number" step="0.01" class="w-full mt-1 bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="2.00" />
+          </div>
+        </div>
+
+        <button id="saveSettingsBtn" class="mt-4 bg-white text-black font-semibold px-4 py-3 rounded w-full md:w-auto">Save Settings</button>
+        <p class="text-white/40 text-xs mt-3">These values show in the website Contact section automatically.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/75"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="w-full max-w-3xl card rounded-lg p-6">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <div id="productModalTitle" class="text-2xl font-semibold">Add Product</div>
+            <div class="text-white/50 text-sm">Upload up to 10 images.</div>
+          </div>
+          <button id="productModalClose" class="p-2 rounded hover:bg-white/5 transition-colors" aria-label="Close">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <form id="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="pNameEn" required class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="EN name"/>
+          <input id="pNameAr" required class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="AR name"/>
+          <input id="pPrice" required type="number" step="0.01" class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="Price (JOD)"/>
+
+          <select id="pCategory" class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3">
+            <option value="hoodies">hoodies</option>
+            <option value="tracksuits">tracksuits</option>
+            <option value="limited">limited</option>
+          </select>
+
+          <select id="pDiscountType" class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3">
+            <option value="none">discount: none</option>
+            <option value="percent">discount: percent</option>
+            <option value="fixed">discount: fixed (JOD)</option>
+          </select>
+
+          <input id="pDiscountValue" type="number" step="0.01" class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3" placeholder="Discount value"/>
+
+          <select id="pActive" class="bg-[#0a0a0a] border border-white/10 rounded px-4 py-3">
+            <option value="true">Active (visible)</option>
+            <option value="false">Hidden</option>
+          </select>
+
+          <div class="md:col-span-2">
+            <label class="text-white/60 text-xs">Images (max 10)</label>
+            <input id="pImages" type="file" accept="image/*" multiple class="w-full mt-1" />
+            <div id="newImagesPreview" class="mt-3 flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="text-white/60 text-xs">Existing images</label>
+            <div id="existingImages" class="mt-3 flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col sm:flex-row gap-3 mt-2">
+            <button id="saveProductBtn" type="submit" class="bg-white text-black font-semibold py-3 rounded w-full">Save</button>
+            <button id="cancelProductBtn" type="button" class="border border-white/15 rounded py-3 w-full hover:bg-white/5">Cancel</button>
+          </div>
+
+          <p class="md:col-span-2 text-xs text-white/40">Tip: First image is used as the product cover.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="gb-config.js"></script>
+
+  <!-- Firebase (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <script src="admin.js"></script>
+</body>
+</html>

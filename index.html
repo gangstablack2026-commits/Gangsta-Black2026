@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gangsta Black | Luxury Streetwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0a; --surface:#141414; --text:#ffffff; --muted:rgba(255,255,255,.6);
+      --primary:#6b7b3c; --secondary:#3a3a3a;
+    }
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    .font-display{font-family:"Bebas Neue",sans-serif}
+    .font-ar{font-family:"Noto Sans Arabic",Inter,sans-serif}
+    html[dir="rtl"] body{font-family:"Noto Sans Arabic",Inter,sans-serif}
+    .glass{backdrop-filter: blur(10px); background: rgba(10,10,10,.75)}
+    .navlink{position:relative}
+    .navlink::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:currentColor;transition:width .25s ease}
+    .navlink:hover::after{width:100%}
+    .heroGlow{background: radial-gradient(ellipse at center, rgba(107,123,60,.18) 0%, transparent 70%)}
+    .cardHover{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+    .cardHover:hover{transform:translateY(-6px)}
+    .btnShine{position:relative;overflow:hidden}
+    .btnShine::before{content:"";position:absolute;top:0;left:-120%;height:100%;width:120%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .6s ease}
+    .btnShine:hover::before{left:120%}
+  </style>
+</head>
+<body class="min-h-full">
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-20 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="assets/logo.png" alt="Gangsta Black Logo" class="h-10 w-10 object-contain" />
+          <span class="font-display text-xl sm:text-2xl tracking-wider">GANGSTA BLACK</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_home">Home</a>
+          <a href="#collection" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_collection">Collection</a>
+          <a href="#shop" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_shop">Shop</a>
+          <a href="#about" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_about">About</a>
+          <a href="#contact" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_contact">Contact</a>
+          <a href="orders.html" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_orders">Orders</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="cartBtn" class="relative p-2 rounded hover:bg-white/5 transition-colors" aria-label="Cart">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6H19M7 13l.4-2M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+            </svg>
+            <span id="cartCount" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[color:var(--primary)] text-white text-[10px] leading-[18px] text-center hidden">0</span>
+          </button>
+          <button id="themeBtn" class="text-xs sm:text-sm font-medium tracking-wider border border-white/20 px-3 py-1.5 rounded hover:bg-white/5 transition-colors" title="Theme" aria-label="Theme">
+            <span class="inline-flex items-center gap-2">
+              <!-- Moon icon -->
+              <svg id="themeMoonIcon" class="w-4 h-4 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+              </svg>
+              <span class="opacity-60">/</span>
+              <!-- Sun icon -->
+              <svg id="themeSunIcon" class="w-4 h-4 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.364-6.364-1.06 1.06M6.696 17.304l-1.06 1.06m12.728 0-1.06-1.06M6.696 6.696l-1.06-1.06M12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9z" />
+              </svg>
+            </span>
+          </button>
+          <button id="langBtn" class="text-xs sm:text-sm font-medium tracking-wider border border-white/20 px-3 py-1.5 rounded hover:bg-white/5 transition-colors">
+            EN | AR
+          </button>
+          <button id="menuBtn" class="md:hidden p-2" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-[#0a0a0a] hidden md:hidden">
+    <div class="h-full flex flex-col items-center justify-center gap-8">
+      <a href="#home" class="font-display text-3xl tracking-wider" data-i18n="nav_home">Home</a>
+      <a href="#collection" class="font-display text-3xl tracking-wider" data-i18n="nav_collection">Collection</a>
+      <a href="#shop" class="font-display text-3xl tracking-wider" data-i18n="nav_shop">Shop</a>
+      <a href="#about" class="font-display text-3xl tracking-wider" data-i18n="nav_about">About</a>
+      <a href="#contact" class="font-display text-3xl tracking-wider" data-i18n="nav_contact">Contact</a>
+          <a href="orders.html" class="navlink text-sm tracking-widest uppercase opacity-80 hover:opacity-100" data-i18n="nav_orders">Orders</a>
+      <button id="closeMenu" class="absolute top-6 right-6 p-2" aria-label="Close">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="heroGlow absolute inset-0"></div>
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-[color:var(--primary)]/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto pt-24">
+      <span class="inline-block text-[color:var(--primary)] text-xs sm:text-sm tracking-[0.3em] uppercase mb-6" data-i18n="hero_tag">Luxury Streetwear</span>
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl leading-none tracking-tight mb-6" id="heroTitle"></h1>
+      <p class="text-base sm:text-lg md:text-xl text-white/60 mb-10 max-w-xl mx-auto" data-i18n="hero_sub">Not for everyone. Built for the real ones.</p>
+      <a href="#shop" class="btnShine inline-block bg-white text-black font-semibold text-sm tracking-widest uppercase px-10 py-4 hover:bg-[color:var(--primary)] hover:text-white transition-colors rounded" data-i18n="hero_cta">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-[color:var(--primary)] text-xs tracking-[0.3em] uppercase" data-i18n="featured">Featured</span>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl mt-4" data-i18n="collection_title">The Collection</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div class="cardHover bg-[color:var(--surface)] rounded-lg overflow-hidden border border-white/10">
+          <div class="aspect-[3/4] flex items-center justify-center" style="background:linear-gradient(135deg,#141414,#0a0a0a)">
+            <span class="font-display text-3xl tracking-wider text-white/60">BLACK</span>
+          </div>
+          <div class="p-5">
+            <div class="font-display text-2xl tracking-wider" data-i18n="black_edition">Black Edition</div>
+            <div class="text-white/50 text-sm mt-1" data-i18n="limited_line">Limited drops only.</div>
+          </div>
+        </div>
+
+        <div class="cardHover bg-[color:var(--surface)] rounded-lg overflow-hidden border border-white/10">
+          <div class="aspect-[3/4] flex items-center justify-center" style="background:linear-gradient(135deg,#f5f5f5,#dedede)">
+            <span class="font-display text-3xl tracking-wider text-black/60">WHITE</span>
+          </div>
+          <div class="p-5">
+            <div class="font-display text-2xl tracking-wider" data-i18n="white_edition">White Edition</div>
+            <div class="text-white/50 text-sm mt-1" data-i18n="clean_line">Clean. Bold. Premium.</div>
+          </div>
+        </div>
+
+        <div class="cardHover bg-[color:var(--surface)] rounded-lg overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(107,123,60,0.25)]">
+          <div class="aspect-[3/4] flex items-center justify-center" style="background:linear-gradient(135deg,var(--primary),#4a5528)">
+            <span class="font-display text-3xl tracking-wider text-white/80">OLIVE</span>
+          </div>
+          <div class="p-5">
+            <div class="font-display text-2xl tracking-wider" data-i18n="olive_edition">Olive Edition</div>
+            <div class="text-white/50 text-sm mt-1" data-i18n="rare_line">Rare color. Fast sellout.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-[color:var(--primary)] text-xs tracking-[0.3em] uppercase" data-i18n="our_story">Our Story</span>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl mt-4 mb-6" data-i18n="about_title">About Us</h2>
+        <p class="text-white/60 leading-relaxed mb-4" data-i18n="about_p1">Gangsta Black is more than clothing — it's a lifestyle. Street luxury, limited drops, made for those who stand apart.</p>
+        <p class="text-white/40 leading-relaxed" data-i18n="about_p2">We don’t follow trends — we set them.</p>
+      </div>
+      <div class="bg-[color:var(--surface)] border border-white/10 rounded-lg p-10 text-center">
+        <div class="w-40 h-40 mx-auto rounded-full border border-[color:var(--primary)]/50 flex items-center justify-center mb-4">
+          <span class="font-display text-5xl tracking-wider">GB</span>
+        </div>
+        <div class="text-xs tracking-[0.3em] uppercase text-white/40" data-i18n="est">Est. 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+  <!-- SHOP -->
+  <section id="shop" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[color:var(--primary)] text-xs tracking-[0.3em] uppercase" data-i18n="all_products">All Products</span>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl mt-4" data-i18n="shop_title">Shop</h2>
+      </div>
+
+      <div class="flex justify-center mb-8 gap-6 overflow-x-auto pb-2">
+        <button class="category-tab active text-sm tracking-widest uppercase opacity-100 border-b-2 border-white pb-2" data-category="all" data-i18n="cat_all">All</button>
+        <button class="category-tab text-sm tracking-widest uppercase opacity-50 hover:opacity-100 pb-2 border-b-2 border-transparent" data-category="hoodies" data-i18n="cat_hoodies">Hoodies</button>
+        <button class="category-tab text-sm tracking-widest uppercase opacity-50 hover:opacity-100 pb-2 border-b-2 border-transparent" data-category="tracksuits" data-i18n="cat_tracksuits">Tracksuits</button>
+        <button class="category-tab text-sm tracking-widest uppercase opacity-50 hover:opacity-100 pb-2 border-b-2 border-transparent" data-category="limited" data-i18n="cat_limited">Limited</button>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+      <!-- CHECKOUT -->
+      <div id="checkoutBox" class="mt-10 max-w-3xl mx-auto bg-[color:var(--surface)] rounded-lg p-6 border border-white/10">
+        <h3 class="font-display text-2xl tracking-wider mb-4" data-i18n="checkout">Checkout</h3>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <span class="text-white/70 text-sm" data-i18n="your_cart">Your Cart</span>
+            <button type="button" id="openCartFromCheckout" class="text-xs underline text-white/50 hover:text-white transition-colors" data-i18n="edit_cart">Edit cart</button>
+          </div>
+          <div id="checkoutCartItems" class="space-y-2 text-sm"></div>
+          <div id="checkoutCartEmpty" class="text-white/40 text-sm hidden" data-i18n="cart_empty">Your cart is empty.</div>
+        </div>
+
+        <div class="flex items-center justify-between text-white/70 text-sm mb-2">
+          <span data-i18n="subtotal">Subtotal</span>
+          <span id="checkout-subtotal">0.00 JOD</span>
+        </div>
+
+        <div class="flex items-center justify-between text-white/70 text-sm mb-3">
+          <span data-i18n="shipping">Shipping (Jordan)</span>
+          <span id="shipping-fee">2.00 JOD</span>
+        </div>
+
+        <div class="flex items-center justify-between text-white text-base font-semibold mb-6">
+          <span data-i18n="total">Total</span>
+          <span id="checkout-total">0.00 JOD</span>
+        </div>
+
+        <form id="checkout-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input required id="c-name" class="bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_name" placeholder="Full name" />
+          <input required id="c-phone" class="bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_phone" placeholder="Phone (Jordan) 07XXXXXXXX" />
+          <input required id="c-phone2" class="bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_phone2" placeholder="Backup phone 07XXXXXXXX" />
+          <input required id="c-city" class="bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_city" placeholder="City" />
+          <input required id="c-address" class="bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_address" placeholder="Full address" />
+          <textarea id="c-notes" class="md:col-span-2 bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" data-ph="ph_notes" placeholder="Notes (optional)"></textarea>
+
+          <button id="placeOrderBtn" type="submit" class="btnShine md:col-span-2 w-full bg-white text-black font-semibold text-sm tracking-widest uppercase py-4 hover:bg-[color:var(--primary)] hover:text-white transition-colors rounded-lg" data-i18n="place_order">
+            Place Order (Cash on Delivery)
+          </button>
+          <p class="md:col-span-2 text-xs text-white/40" data-i18n="phone_hint">Phones must be Jordan format: 07XXXXXXXX</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[color:var(--primary)] text-xs tracking-[0.3em] uppercase" data-i18n="get_in_touch">Get In Touch</span>
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl mt-4" data-i18n="contact_title">Contact</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div class="space-y-6">
+          <div class="bg-[color:var(--surface)] border border-white/10 rounded-lg p-6">
+            <div class="font-display text-xl mb-2" data-i18n="follow">Follow</div>
+            <a class="text-white/70 hover:text-[color:var(--primary)] transition-colors" href="https://www.instagram.com/mqanna3?igsh=dGoyOTl0b3EwZGkz&utm_source=qr" target="mqanna3" rel="noopener"> @mqanna3</a>
+          </div>
+          <div class="bg-[color:var(--surface)] border border-white/10 rounded-lg p-6">
+            <div class="font-display text-xl mb-2" data-i18n="phones">Phones</div>
+            <div class="space-y-1">
+              <a id="contactPhone1" class="block text-white/70 hover:text-[color:var(--primary)] transition-colors" href="tel:0799691748">0799691748</a>
+              <a id="contactPhone2" class="block text-white/70 hover:text-[color:var(--primary)] transition-colors" href="tel:0791506540">0791506540</a>
+            </div>
+          </div>
+          <div class="bg-[color:var(--surface)] border border-white/10 rounded-lg p-6">
+            <div class="font-display text-xl mb-2" data-i18n="email">Email</div>
+            <a id="contactEmailLink" class="text-white/70 hover:text-[color:var(--primary)] transition-colors" href="mailto:gangsta.black2026@gmail.com">gangsta.black2026@gmail.com</a>
+          </div>
+
+          <div class="text-white/40 text-sm" data-i18n="admin_tip">
+            Admin panel is included in this project (see README for the secret file name).
+          </div>
+        </div>
+
+        <form id="contact-form" class="bg-[color:var(--surface)] border border-white/10 rounded-lg p-6 space-y-4">
+          <input class="w-full bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" placeholder="Name" data-ph="ph_contact_name" required>
+          <input class="w-full bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" placeholder="Email" data-ph="ph_contact_email" required type="email">
+          <textarea class="w-full bg-[color:var(--bg)] border border-white/10 rounded px-4 py-3" placeholder="Message" data-ph="ph_contact_msg" rows="4" required></textarea>
+          <button class="btnShine w-full bg-white text-black font-semibold py-3 rounded hover:bg-[color:var(--primary)] hover:text-white transition-colors" type="submit" data-i18n="send">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/70"></div>
+    <div id="cartPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[color:var(--surface)] border-l border-white/10 p-6 flex flex-col">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h3 class="font-display text-2xl tracking-wider" data-i18n="cart">Cart</h3>
+        <button id="cartCloseBtn" class="p-2 rounded hover:bg-white/5 transition-colors" aria-label="Close">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-auto space-y-4"></div>
+
+      <div class="pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between text-white/70 text-sm mb-2">
+          <span data-i18n="subtotal">Subtotal</span>
+          <span id="cartSubtotal">0.00 JOD</span>
+        </div>
+        <div class="flex items-center justify-between text-white/70 text-sm mb-2">
+          <span data-i18n="shipping">Shipping (Jordan)</span>
+          <span id="cartShipping">2.00 JOD</span>
+        </div>
+        <div class="flex items-center justify-between text-white text-base font-semibold mb-4">
+          <span data-i18n="total">Total</span>
+          <span id="cartTotal">0.00 JOD</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button id="clearCartBtn" class="w-full border border-white/15 rounded-lg py-3 hover:bg-white/5 transition-colors text-sm" data-i18n="clear_cart">Clear</button>
+          <button id="goCheckoutBtn" class="btnShine w-full bg-white text-black font-semibold rounded-lg py-3 hover:bg-[color:var(--primary)] hover:text-white transition-colors text-sm" data-i18n="go_checkout">Checkout</button>
+        </div>
+        <p id="cartEmptyHint" class="text-xs text-white/40 mt-3 hidden" data-i18n="cart_empty">Your cart is empty.</p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- PRODUCT MODAL (Images Carousel) -->
+  <div id="productModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/75"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="w-full max-w-4xl bg-[color:var(--surface)] border border-white/10 rounded-lg overflow-hidden">
+        <div class="flex items-center justify-between gap-4 p-4 border-b border-white/10">
+          <div class="min-w-0">
+            <div id="pmName" class="font-display text-2xl tracking-wider truncate">—</div>
+            <div id="pmPrice" class="text-white/70 text-sm mt-0.5">—</div>
+          </div>
+          <button id="pmClose" class="p-2 rounded hover:bg-white/5 transition-colors" aria-label="Close">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="relative bg-[color:var(--bg)]">
+            <div class="aspect-square relative">
+              <img id="pmMainImg" src="" alt="product" class="absolute inset-0 w-full h-full object-cover" />
+              <div id="pmNoImg" class="absolute inset-0 hidden items-center justify-center">
+                <span class="font-display text-5xl tracking-wider text-white/50">GB</span>
+              </div>
+
+              <button id="pmPrev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 hover:bg-black/70 transition-colors flex items-center justify-center" aria-label="Prev">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="pmNext" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 border border-white/10 hover:bg-black/70 transition-colors flex items-center justify-center" aria-label="Next">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div id="pmThumbs" class="p-3 flex gap-2 overflow-auto border-t border-white/10"></div>
+          </div>
+
+          <div class="p-6">
+            <div id="pmDiscount" class="hidden mb-3 text-xs tracking-widest uppercase px-3 py-1 rounded-full bg-[color:var(--primary)] text-white w-fit" data-i18n="sale">SALE</div>
+
+            <div class="text-white/60 text-sm mb-5" id="pmMeta">—</div>
+
+            <button id="pmAddBtn" class="btnShine w-full bg-white text-black font-semibold text-sm tracking-widest uppercase py-4 hover:bg-[color:var(--primary)] hover:text-white transition-colors rounded-lg" data-i18n="add_to_cart">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PREVIEW MODAL (Before confirming COD order) -->
+  <div id="previewModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/75"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl bg-[color:var(--surface)] border border-white/10 rounded-lg p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="font-display text-3xl tracking-wider" data-i18n="preview_title">Order Preview</div>
+            <div class="text-white/50 text-sm mt-1" data-i18n="preview_sub">Preview before confirming. Payment is Cash on Delivery.</div>
+          </div>
+          <button id="previewClose" class="p-2 rounded hover:bg-white/5 transition-colors" aria-label="Close">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-5 border border-white/10 rounded-lg p-4">
+          <div id="previewBody" class="text-sm text-white/80 space-y-3"></div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button id="previewCancelBtn" class="w-full border border-white/15 rounded-lg py-3 hover:bg-white/5 transition-colors text-sm" data-i18n="preview_back">Back</button>
+          <button id="previewConfirmBtn" class="btnShine w-full bg-white text-black font-semibold rounded-lg py-3 hover:bg-[color:var(--primary)] hover:text-white transition-colors text-sm" data-i18n="preview_confirm">Confirm Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div id="orderModal" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/75"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="w-full max-w-lg bg-[color:var(--surface)] border border-white/10 rounded-lg p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="font-display text-3xl tracking-wider" data-i18n="order_success_title">Order Confirmed</div>
+            <div class="text-white/50 text-sm mt-1" data-i18n="order_success_sub">We received your order. We will contact you to confirm.</div>
+          </div>
+          <button id="orderModalClose" class="p-2 rounded hover:bg-white/5 transition-colors" aria-label="Close">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="mt-5 border border-white/10 rounded-lg p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-white/60 text-sm" data-i18n="order_number">Order Number</div>
+            <div class="flex items-center gap-2">
+              <span id="orderNumberText" class="font-mono text-sm">—</span>
+              <button id="copyOrderBtn" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/15 transition-colors text-xs" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-white/70" id="orderSummary"></div>
+          <a id="openOrdersPageBtn" href="orders.html" class="inline-flex items-center justify-center mt-4 px-4 py-2 rounded bg-white/10 hover:bg-white/15 transition-colors text-sm" data-i18n="open_orders_page">View order status</a>
+          <a id="sendWhatsAppBtn" target="_blank" rel="noopener" href="#" class="hidden inline-flex items-center justify-center mt-3 px-4 py-2 rounded bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 transition-colors text-sm" data-i18n="send_whatsapp">Send on WhatsApp</a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button id="orderContinueBtn" class="w-full border border-white/15 rounded-lg py-3 hover:bg-white/5 transition-colors text-sm" data-i18n="continue_shopping">Continue</button>
+          <button id="orderCloseBtn" class="btnShine w-full bg-white text-black font-semibold rounded-lg py-3 hover:bg-[color:var(--primary)] hover:text-white transition-colors text-sm" data-i18n="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="font-display text-xl tracking-wider">GANGSTA BLACK</div>
+      <div class="text-xs tracking-widest uppercase text-[color:var(--primary)]" data-i18n="limited_drops">Limited Drops Only</div>
+      <div class="text-white/40 text-xs" data-i18n="copyright">© 2026 Gangsta Black. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- TOASTS -->
+  <div id="cart-toast" class="fixed bottom-4 right-4 bg-[color:var(--primary)] text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">Added to cart!</div>
+  <div id="form-toast" class="fixed bottom-4 right-4 bg-[color:var(--primary)] text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">Order placed!</div>
+
+<script src="gb-config.js"></script>
+
+  <!-- Firebase (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
